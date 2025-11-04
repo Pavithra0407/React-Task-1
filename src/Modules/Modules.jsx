@@ -197,11 +197,34 @@ import React, { useState } from "react";
           </span>
         </div>
         {/* Accordion Content */}
-        {props.open && (
+        {/* {props.open && (
           <div style={{ marginTop : props.open ? '20px' : '0px', fontSize: 19, color: "#444",background:"green",transitionProperty : 'all',transitionDuration:'0.5s'}}>
             {props.children}
           </div>
-        )}
+        )} */}
+
+        <div
+  style={{
+    overflow: "hidden",
+    maxHeight: props.open ? "500px" : "0px", // limit height for animation
+    transition: "max-height 0.5s", // smooth open/close
+  }}
+>
+  <div
+    style={{
+      marginTop: props.open ? "20px" : "0px",
+      fontSize: 19,
+      color: "#444",
+      // background: "green",
+      // padding: props.open ? "5px 0px" : "0px",
+      transition: "all 0.5s ",
+    }}
+  >
+    {props.children}
+  </div>
+</div>
+
+
       </div>
     </div>
   );
